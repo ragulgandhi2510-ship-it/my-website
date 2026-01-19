@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GestureGuard AI - Hand Gesture Powered Woman Safety System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* --- GENERAL --- */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+header {
+  padding: 30px 20px;
+  text-align: center;
+  background: #e0f7ff;
+  border-bottom: 2px solid #87ceeb;
+}
+
+header img {
+  width: 120px;
+  margin-bottom: 15px;
+}
+
+header h1 {
+  font-size: 28px;
+  color: #0ea5e9; /* Sky blue */
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 16px;
+  color: #0284c7;
+  max-width: 800px;
+  margin: auto;
+}
+
+/* --- MAIN SECTION --- */
+section {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+h2 {
+  color: #0ea5e9;
+  margin-bottom: 20px;
+}
+
+p.description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #0f172a;
+  margin-bottom: 30px;
+}
+
+/* --- DEMO BOX --- */
+.demo-box {
+  border: 2px dashed #0ea5e9;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  background: #f0faff;
+}
+
+.status {
+  font-size: 18px;
+  margin: 20px 0;
+  color: #0f172a;
+}
+
+.alert {
+  background: #0ea5e9;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  animation: blink 1s infinite;
+}
+
+img#alertImage {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+
+/* --- BLINK ANIMATION --- */
+@keyframes blink {
+  0% { opacity: 1 }
+  50% { opacity: 0.6 }
+  100% { opacity: 1 }
+}
+
+/* --- FOOTER --- */
+footer {
+  background: #f0f8ff;
+  padding: 20px;
+  text-align: center;
+  color: #0284c7;
+  border-top: 2px solid #87ceeb;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="GestureGuard AI Logo">
+  <h1>GestureGuard AI</h1>
+  <p>Intelligent safety platform to silently seek help during uncomfortable or dangerous situations, powered by AI computer vision.</p>
+</header>
+
+<section>
+  <h2>About GestureGuard AI</h2>
+  <p class="description">
+    GestureGuard AI is an intelligent safety platform designed to help women silently seek help during uncomfortable or dangerous situations, such as being followed in public places. Using AI-powered computer vision, the system detects a hand fist gesture through a camera and instantly triggers an emergency alert without requiring any phone interaction or button press. Once detected, the system captures an image as evidence and sends a short alert message to the police or safety authorities for fast response. The solution works with webcams, CCTV cameras, and smart surveillance systems, making it suitable for streets, public transport, educational institutions, and smart cities. This student innovation project focuses on providing a fast, silent, and reliable emergency response using AI technologies such as Python, OpenCV, MediaPipe, and web-based communication.
+  </p>
+
+  <h2>Live Demo (Simulation)</h2>
+  <div class="demo-box">
+    <div id="status" class="status">
+      Waiting for emergency gesture...
+    </div>
+    <img id="alertImage" style="display:none;">
+  </div>
+</section>
+
+<footer>
+  <p>GestureGuard AI | Hand Gesture Powered Woman Safety System | Developed by Student Innovator – 2026</p>
+</footer>
+
+<script>
+const SERVER_URL = "http://192.168.10.22:5000"; // CHANGE IP
+const statusEl = document.getElementById("status");
+const imageEl = document.getElementById("alertImage");
+
+setInterval(async () => {
+  try {
+    const res = await fetch(SERVER_URL + "/alert");
+    const data = await res.json();
+
+    if (data.status === "FIST_DETECTED") {
+      statusEl.innerHTML = data.message;
+      statusEl.className = "status alert";
+      imageEl.src = SERVER_URL + "/image?" + Date.now();
+      imageEl.style.display = "block";
+    } else {
+      statusEl.innerHTML = "Waiting for emergency gesture...";
+      statusEl.className = "status";
+    }
+  } catch (e) {
+    statusEl.innerHTML = "Server not reachable";
+    statusEl.className = "status";
+  }
+}, 2000);
+</script>
+
+</body>
+</html>
